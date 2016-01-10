@@ -2,10 +2,10 @@ coordinates 0, 0 are in lower left corner of window
 
 # primitives
 
-line(begin x, begin y, end x, end y)
-rect(lower left x, lower left y, width, height)
-ellipse(center x, center y, width, height)
-triangle(point 1 x, point 1 y, point 2 x, point 2 y, point 3 x, point 3 y,)
+line(begin x, begin y, end x, end y)  
+rect(lower left x, lower left y, width, height)  
+ellipse(center x, center y, width, height)  
+triangle(point 1 x, point 1 y, point 2 x, point 2 y, point 3 x, point 3 y,)  
 
 # color commands
 
