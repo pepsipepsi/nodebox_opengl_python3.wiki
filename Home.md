@@ -20,7 +20,7 @@ strokewidth()
 
 # transform commands
 
-translate(distance right, distance up)
+translate(distance right, distance up)  
 rotate()  
 	positive clockwise
 scale()  
