@@ -1,7 +1,8 @@
 #basics  
 
-The first line imports os and sys modules and the second line is telling python where the nodebox libraries are. The examples are in a subfolders of the examples folder, so the first line...  
+The first line imports os and sys modules and the second line is telling python where the nodebox libraries are. The examples are in a subfolders of the examples folder, so the first lines...  
 
+	import os, sys  
 	sys.path.insert(0, os.path.join("..",".."))
 
 is telling the python that the nodebox libraries are back two directories from the location of the file being run.  
