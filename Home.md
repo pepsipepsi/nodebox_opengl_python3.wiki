@@ -1,4 +1,4 @@
-#basics  
+#Basics  
 
 The first line imports os and sys modules and the second line is telling python where the nodebox libraries are. The examples are in a subfolders of the examples folder, so the first lines...  
 
@@ -27,36 +27,36 @@ Whatever you put in the draw method will be called over and over as the program 
 
 note: coordinates 0, 0 are in lower left corner of window  
 
-# color commands
+# Colors  
 
 0 - 1 decimal value
 
-	fill(red,green,blue,alpha)  
-	fill(black,alpha)  
-	stroke(red,green,blue,alpha)  
+	fill(red, green, blue, alpha)  
+	fill(black, alpha)  
+	stroke(red, green, blue, alpha)  
 
 	strokewidth()  
---int value 1 - 5
+int value 1 - 5
 
-# primitives
+# Primitives  
 
 	line(begin x, begin y, end x, end y)  
 	rect(lower left x, lower left y, width, height)  
 	ellipse(center x, center y, width, height)  
 	triangle(point 1 x, point 1 y, point 2 x, point 2 y, point 3 x, point 3 y)  
 
-# transform commands
+# Transform  
 
 	translate(distance right, distance up)  
 	rotate()  
---positive clockwise  
+positive clockwise  
 	scale()  
---0 - 1 decimal = shrink  
---more than 1 = grow
+0 - 1 decimal = shrink  
+more than 1 = grow  
 	push()  
 	pop()  
 
-# bezier commands
+# Bezier Curves  
 
 	beginpath()  
 	endpath()  
@@ -68,16 +68,16 @@ note: coordinates 0, 0 are in lower left corner of window
 
 	drawpath()  
 
---using beginpath/endpath  
+using beginpath/endpath  
 
 	beginpath(0, 0)  
 	curveto(50, 50, 0, 150, 0, 200)  
 	curveto(0, 150, -50, 50, 0, 0)  
 	endpath()  
 
---there are some interesting methods that are exposed when creating a BezierPath instead of using the beginpath/endpath methods  
+there are some interesting methods that are exposed when creating a BezierPath instead of using the beginpath/endpath methods  
 
---using moveto and drawpath  
+using moveto and drawpath  
 
 	leaf = BezierPath()  
 	leaf.moveto(0, 0)  
@@ -85,7 +85,7 @@ note: coordinates 0, 0 are in lower left corner of window
 	leaf.curveto(0, 150, -50, 50, 0, 0)  
 	drawpath(leaf)  
 
---interesting color gradient  
+interesting color gradient  
 
 	beginclip(leaf)  
 	colorplane(-75, 0, 150, 200,
@@ -94,7 +94,7 @@ note: coordinates 0, 0 are in lower left corner of window
 	)  
 	endclip()  
 
---getting a generator representing points along a BezierPath  
+getting a generator representing points along a BezierPath  
 
 	BezierPath.points(int how many points you want)  
 
@@ -106,11 +106,11 @@ note: coordinates 0, 0 are in lower left corner of window
 	for i in leaf.points(5):  
 		print("a point : ", i)  
 
---returns line below 5 times  
+returns line below 5 times  
 
 	DynamicPathElement(cmd='curveto', x=7.0, y=154.7, ctrl1=(18.8, 103.1), ctrl2=(3.1, 171.9))  
 
-# canvas/mouse control
+# Canvas/Mouse/Keyboard Control
 
 	canvas.size  
 	canvas.run()  
@@ -125,57 +125,69 @@ note: coordinates 0, 0 are in lower left corner of window
 	canvas.mouse.pressed  
 	canvas.mouse.dragged  
 
-# math
+        key = canvas.keys  
+
+        if key.pressed:  
+            if key.code == UP:  
+                xPostion += 1
+            if key.code == DOWN:    
+                xPostion -= 1  
+
+# Math
 
 	sin()  
 	cos()  
 	abs()  
 
-	grid(how many x, how many y)  
+	grid(howManyX, howManyY)  
 	noise()  
 
---returns smoothed 0-1 decimal value simulating perlin noise  
+returns smoothed 0-1 decimal value simulating perlin noise  
 
 	smoothstep(bottom, top, rate)  
 
---easing
+easing
 
-# physics
+# Physics
 
 --placeholder  
 
-# image commands
+# Images  
 
---load file
+to load a file
 
 	Image("filename")  
---jpeg, png, tiff  
+
+jpeg, png, tiff  
+
 	image(Image("filename"), x, y)  
 	image(Image("filename"), x, y, (red, green, blue), alpha)  
---coords are of lower left corner  
+
+coords are of lower left corner of the image file  
+
 	crop()  
 
-# image filters 
+# Image Filters 
 
---image quad (bend the image)    
+image quad (bend the image)    
 
 	img.quad.dx1 =  200  
 	img.quad.dy1 =  100  
 	img.quad.dx2 =  100  
 	img.quad.dy2 = -100  
 
---get pixels from image to convert it to an iterable palette  
+get pixels from image to convert it to an iterable palette  
 
 	Pixels(img)  
 
---example  
+example  
 
 	image(img, 50, 50, filter=distorted(STRETCH, dx=canvas.mouse.relative_x, dy=canvas.mouse.relative_y))  
 
 
 when filter is applied it overrides color/alpha property  
 
---the filters aren't working because shader.py seems to have some issues  
+Note: The filters aren't working because shader.py seems to have some issues  
 
 	invert()  
 	colorize()  
@@ -187,15 +199,15 @@ when filter is applied it overrides color/alpha property
 	twirl()  
 	bump()  
 
-# text commands
+# Text  
 
 	text("text string", int size of font)  
 
---load text and font  
+load text and font  
 
 	textObject = Text("text string", font="Droid Serif", fontsize=20, fontweight=BOLD)  
 
---styling  
+styling  
 
 	textObject.style("text string",font = "Droid Serif",  
 		fontsize = 20,  
@@ -206,14 +218,14 @@ when filter is applied it overrides color/alpha property
 	font()  
 	fontsize()  
 
-#layers  
+# Layers and Dragging  
 
 --placeholder
 
-#gui elements
+# Graphical User Interface Elements
 
 --placeholder  
 
-#graph  
+# Graph  
 
 --placeholder
