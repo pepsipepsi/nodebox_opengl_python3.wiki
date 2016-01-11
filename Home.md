@@ -14,7 +14,7 @@ Now that python knows where to look, import the basic libraries you're going to 
 
 You will need additional imports for various libraries used in your scripts. Check the examples to see which ones belong with which methods.  
 
-Every script you create will need the following: a "draw(canvas)" method which will be invoked repeatedly as the program runs, and a "canvas.run(draw)" statement which takes care of the window. There's nothing special about the word draw, you could call it anything.  
+Every script you create will need the following: a "draw(canvas)" function which will be invoked repeatedly as the program runs, and a "canvas.run(draw)" statement which takes care of the window. There's nothing special about the word draw, you could call it anything.  
 
 
 	def draw(canvas):  
@@ -23,9 +23,9 @@ Every script you create will need the following: a "draw(canvas)" method which w
 	canvas.size = 500,500  
 	canvas.run(draw)  
 
-Whatever you put in the draw method will be called over and over as the program runs.
+Whatever you put in the draw method will be called over and over as the program runs. You could run the program with just what is there so far and you would see an empty window 500 x 500 pixels. Put some of the methods below into the draw function to get started...  
 
---note - coordinates 0, 0 are in lower left corner of window  
+note: coordinates 0, 0 are in lower left corner of window  
 
 # color commands
 
