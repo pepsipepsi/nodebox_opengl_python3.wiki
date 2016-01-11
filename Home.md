@@ -1,11 +1,30 @@
---coordinates 0, 0 are in lower left corner of window 
+#basics  
 
-# primitives
+The first line imports os and sys modules and the second line is telling python where the nodebox libraries are. The examples are in a subfolders of the examples folder, so the first line...  
 
-	line(begin x, begin y, end x, end y)  
-	rect(lower left x, lower left y, width, height)  
-	ellipse(center x, center y, width, height)  
-	triangle(point 1 x, point 1 y, point 2 x, point 2 y, point 3 x, point 3 y)  
+	sys.path.insert(0, os.path.join("..",".."))
+
+is telling the python that the nodebox libraries are back two directories from the location of the file being run.  
+
+Now that python knows where to look, import the basic libraries you're going to use. At a minimum, include the following two imports.  
+
+	from nodebox.graphics.context import *  
+	from nodebox.graphics import *  
+
+You will need additional imports for various libraries used in your scripts. Check the examples to see which ones belong with which methods.  
+
+Every script you create will need the following: a "draw(canvas)" method which will be invoked repeatedly as the program runs, and a "canvas.run(draw)" statement which takes care of the window. There's nothing special about the word draw, you could call it anything.  
+
+
+	def draw(canvas):  
+		# code goes here  
+
+	canvas.size = 500,500  
+	canvas.run(draw)  
+
+Whatever you put in the draw method will be called over and over as the program runs.
+
+--note - coordinates 0, 0 are in lower left corner of window  
 
 # color commands
 
@@ -17,6 +36,13 @@
 
 	strokewidth()  
 --int value 1 - 5
+
+# primitives
+
+	line(begin x, begin y, end x, end y)  
+	rect(lower left x, lower left y, width, height)  
+	ellipse(center x, center y, width, height)  
+	triangle(point 1 x, point 1 y, point 2 x, point 2 y, point 3 x, point 3 y)  
 
 # transform commands
 
@@ -103,14 +129,19 @@
 	sin()  
 	cos()  
 	abs()  
---absolute value  
+
 	grid(how many x, how many y)  
 	noise()  
+
 --returns smoothed 0-1 decimal value simulating perlin noise  
 
-# easing
-
 	smoothstep(bottom, top, rate)  
+
+--easing
+
+# physics
+
+--placeholder  
 
 # image commands
 
@@ -125,25 +156,7 @@
 
 # image filters 
 
-when filter is applied it overrides color/alpha property  
-
-	invert()  
-	colorize()  
-	blur()  
-	desaturate()  
-	mask()  
-	blend()  
-	distort()  
-	twirl()  
-	bump()  
-
---the stuff below isn't working because shader.py has some issues  
-
-	inverted(), colorized(), blurred(), desaturated(), masked(), blended() and distorted() can be passed to the "filter" parameter of an image() command  
-
---image quad  
-
---bend the image  
+--image quad (bend the image)    
 
 	img.quad.dx1 =  200  
 	img.quad.dy1 =  100  
@@ -157,6 +170,21 @@ when filter is applied it overrides color/alpha property
 --example  
 
 	image(img, 50, 50, filter=distorted(STRETCH, dx=canvas.mouse.relative_x, dy=canvas.mouse.relative_y))  
+
+
+when filter is applied it overrides color/alpha property  
+
+--the filters aren't working because shader.py seems to have some issues  
+
+	invert()  
+	colorize()  
+	blur()  
+	desaturate()  
+	mask()  
+	blend()  
+	distort()  
+	twirl()  
+	bump()  
 
 # text commands
 
@@ -177,10 +205,14 @@ when filter is applied it overrides color/alpha property
 	font()  
 	fontsize()  
 
-TODO  
+#layers  
 
-filter descriptions  
-physics  
-layers  
+--placeholder
 
-etc  
+#gui elements
+
+--placeholder  
+
+#graph  
+
+--placeholder
