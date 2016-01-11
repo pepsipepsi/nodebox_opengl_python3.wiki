@@ -49,10 +49,14 @@ int value 1 - 5
 
 	translate(distance right, distance up)  
 	rotate()  
+
 positive clockwise  
+
 	scale()  
+
 0 - 1 decimal = shrink  
 more than 1 = grow  
+
 	push()  
 	pop()  
 
